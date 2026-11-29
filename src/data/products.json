@@ -1,5 +1,22 @@
 [
   {
+    "id": 38011,
+    "name": "גלאי עשן",
+    "model": "9V עצמאי",
+    "price": 39,
+    "regularPrice": 39,
+    "salePrice": 39,
+    "onSale": false,
+    "image": "",
+    "categoryIds": [
+      165,
+      146,
+      746
+    ],
+    "inStock": true,
+    "description": "<ul style=\"box-sizing: inherit; padding: 0px; list-style: inside; color: rgb(39, 39, 39); font-family: Assistant, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 17px;\"><li havetext=\"true\" uatype=\"li\" id=\"uaid2\" style=\"box-sizing: inherit;\">גלאי עשן עצמאי הכולל סוללה 9V ותושבת</li><li havetext=\"true\" uatype=\"li\" style=\"box-sizing: inherit;\">לחצן טסט לבדיקת תקינות הגלאי והסוללה</li><li havetext=\"true\" uatype=\"li\" style=\"box-sizing: inherit;\">גלאי פועל- לד מהבהב</li><li havetext=\"true\" uatype=\"li\" style=\"box-sizing: inherit;\">בעת שריפה -צפירה רציפה ורבת עוצמה</li><li havetext=\"true\" uatype=\"li\" style=\"box-sizing: inherit;\">התרעה בעת סוללה חלשה</li><li havetext=\"true\" uatype=\"li\" style=\"box-sizing: inherit;\">מידה -10.1X3.6 ס\"מ</li></ul>"
+  },
+  {
     "id": 38010,
     "name": "תיקון מכשירי חשמל דייסון",
     "model": "",
