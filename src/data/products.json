@@ -6639,10 +6639,10 @@
     "id": 11370,
     "name": "תנור חימום אמבטיה אינפרא / ATL-QH1500",
     "model": "ATL-QH1500",
-    "price": 69,
+    "price": 59,
     "regularPrice": 69,
-    "salePrice": 69,
-    "onSale": false,
+    "salePrice": 59,
+    "onSale": true,
     "image": "/images/products/11370.jpg",
     "categoryIds": [
       168,
