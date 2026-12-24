@@ -164,6 +164,25 @@ test("authenticated report follows bounded provider pagination without echoing r
   assert.equal(options.headers.Authorization, "Bearer read-only");
 });
 
+test("only GoatCounter's first-use not-found rejection is retried once per request", async () => {
+  const missing = () => Response.json({ error: "not found" }, { status: 404 });
+  const responses = [missing(), new Response(null, { status: 202 }), missing(), Response.json({ hits: [hit("page", 2)], more: false })];
+  fetch.mock.mockImplementation(async () => responses.shift());
+  assert.equal((await countActivity(post("page"))).status, 202);
+  assert.equal(JSON.parse((await getAnalytics(request())).body).totals.views, 2);
+  assert.equal(fetch.mock.callCount(), 4);
+  fetch.mock.mockImplementation(async () => missing());
+  assert.equal((await countActivity(post("page"))).status, 503);
+  assert.equal(fetch.mock.callCount(), 6);
+  for (const failure of [() => { throw new Error("timeout"); }, () => new Response("no route", { status: 404 }),
+    () => Response.json({ error: "not found" }, { status: 429 })]) {
+    fetch.mock.mockImplementation(failure);
+    const before = fetch.mock.callCount();
+    assert.equal((await countActivity(post("page"))).status, 503);
+    assert.equal(fetch.mock.callCount(), before + 1);
+  }
+});
+
 test("missing, failed and inconsistent traffic never become fabricated zero totals", async () => {
   for (const [body, status] of [[{ hits: null, more: false }, "empty"], [{}, "error"],
     [{ hits: [hit("phone", -1)], more: false }, "error"], [null, "error"]]) {

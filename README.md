@@ -179,6 +179,25 @@ NEXT_PUBLIC_STORE_ANALYTICS=0 NEXT_PUBLIC_ANALYTICS_API_ORIGIN='' npx next build
 ANALYTICS_TEST_DISABLED=1 node --test --test-name-pattern='storefront export without' tests/analytics-browser.mjs
 ```
 
+For the optional provider integration test, use Node 22.13+ with `node:sqlite`
+and an absolute path to a trusted, SQLite-enabled GoatCounter executable. The
+tested upstream source is `zgo.at/goatcounter/v2@v2.7.1-0.20260927232337-c031008a8d28`
+(Go module checksum `h1:1N3yUcYpa6EDMftnC00DoZD3e2M1NHU58hhfKzd66cU=`).
+Verify the module and dependencies, then build `./cmd/goatcounter` with CGO enabled.
+
+```bash
+GOATCOUNTER_TEST_BIN=/absolute/path/to/goatcounter node --test tests/analytics-goatcounter.mjs
+```
+
+The test creates a temporary SQLite site and synthetic credentials, starts only on
+IPv4 loopback and removes the fixture afterwards. It substitutes the Google identity
+verification and network destination, not the provider responses. It checks repeated
+events, Israel date cutoffs, contact totals, disabled sessions and zero individual
+hit rows. This revision can reject the first request while updating a token's last-use
+time. The adapter retries only its specific pre-ingestion JSON 404 once within the
+original timeout; it never replays an uncertain write. Verify the exact deployment
+version separately before activation.
+
 **Publish latency:** an admin save commits JSON/images to `main`, which triggers CI and a
 rebuild/redeploy on both hosts — content goes live in **~2–3 minutes**.
 

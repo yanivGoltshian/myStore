@@ -25,13 +25,21 @@ function configuration() {
 }
 
 async function provider(config, path, body) {
-  const response = await fetch(`${config.origin}/api/v0/${path}`, {
+  const url = `${config.origin}/api/v0/${path}`;
+  const options = {
     method: body ? "POST" : "GET",
     headers: { Authorization: `Bearer ${body ? config.write : config.read}`, "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
     redirect: "error",
     signal: AbortSignal.timeout(4000),
-  });
+  };
+  let response = await fetch(url, options);
+  // GoatCounter c031008a can reject the first request after updating a
+  // token's last-used timestamp, before processing hits. Never replay a
+  // timeout, partial acceptance or other ambiguous write.
+  if (response.status === 404 && /^\s*\{\s*"error"\s*:\s*"not found"\s*\}\s*$/.test(await response.text())) {
+    response = await fetch(url, options);
+  }
   if (!response.ok) throw new Error("Analytics unavailable");
   return response;
 }
