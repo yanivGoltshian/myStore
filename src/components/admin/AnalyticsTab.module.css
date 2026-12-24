@@ -1,0 +1,100 @@
+.report {
+  --edge: #dfe6ef;
+  --muted: #526378;
+  --track: #eaf0f6;
+  color: #203248;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.report h1 { font-size: 28px; font-weight: 900 }
+.report h2 { font-size: 19px; font-weight: 800 }
+.report h3 { font-size: 16px; font-weight: 750 }
+.report small, .report p { color: var(--muted); font-size: 14px }
+.report strong { font-weight: 800 }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px }
+.report fieldset { display: flex; min-width: 0 }
+.report label { position: relative; font-weight: 750 }
+.report input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100% }
+.report label span { display: grid; place-items: center; min-height: 44px }
+.report a:focus-visible, .report label:has(:focus-visible) { outline: 3px solid var(--color-brand-blue); outline-offset: 3px }
+.dates { border-radius: 9px; background: white; border: 1px solid #c8d5e2 }
+.dates label { flex: 1; min-width: 80px }
+.dates label:first-child { border-radius: 0 8px 8px 0 }
+.dates label:last-child { border-radius: 8px 0 0 8px }
+.dates label + label { border-inline-start: 1px solid var(--edge) }
+.dates label:hover { background: var(--track) }
+.dates label:has(:checked) { background: var(--color-brand-blue); color: white }
+.panel { min-width: 0; background: white; border: 1px solid var(--edge); border-radius: 14px; padding: 19px 23px }
+.summary { display: grid; grid-template-columns: 1.95fr 1fr; padding: 0 }
+.summary > div { min-width: 0; padding: 20px 23px }
+.totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--edge); padding-bottom: 14px; margin-bottom: 15px; color: var(--muted); font-weight: 650 }
+.totals div + div { padding-inline-start: 20px; border-inline-start: 1px solid var(--edge) }
+.totals strong { display: block; color: #203248; font-size: 30px; line-height: 1.25 }
+.trend { display: flex; padding-top: 12px; align-items: end; gap: 3px; text-align: center; overflow-x: auto }
+.trend li { flex: 1; font-weight: 750; font-size: 13px }
+.trend i { display: block; width: min(68%, 40px); background: var(--color-brand-blue); border-radius: 4px 4px 0 0; margin: 3px auto 0 }
+.trend bdi:last-child { display: block; color: var(--muted); border-top: 1px solid var(--edge); font-weight: 500; padding-top: 4px }
+.contact { border-inline-start: 1px solid var(--edge); display: flex; flex-direction: column; gap: 10px }
+.contact ul { flex: 1 }
+.contact li { padding: 8px 0 12px; border-bottom: 1px solid var(--edge); font-size: 16px; font-weight: 700 }
+.contact strong { font-size: 24px }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.cart .row, .content > .row { flex-wrap: wrap }
+.cart .bars { margin: 10px 0 11px }
+.bars li { display: grid; grid-template-columns: 32% 1fr 54px; gap: 10px; align-items: center; min-height: 39px }
+.bars strong, .ranking strong { text-align: end; font-size: 16px }
+.bars li > span:nth-child(2), .bars i { display: block; background: var(--track); border-radius: 3px; height: 8px }
+.bars li i { background: var(--color-brand-blue) }
+.cart .bars li { grid-template-columns: 190px 1fr 60px; min-height: 34px }
+.panel p { border-top: 1px solid var(--edge); padding-top: 10px; margin-top: 8px }
+.origin { display: flex; flex-direction: column; gap: 13px }
+.origin .bars { flex: 1; display: grid }
+.toggle { gap: 18px }
+.toggle label { color: var(--muted); font-size: 18px; font-weight: 800 }
+.toggle span { border-bottom: 2px solid transparent }
+.toggle label:has(:checked) span { color: var(--color-brand-red); border-color: currentColor }
+.ranking li { min-height: 58px }
+.ranking li + li { border-top: 1px solid var(--edge) }
+.ranking a { display: flex; flex-direction: column; justify-content: center; min-height: 46px; padding-block: 6px; line-height: 1.35; color: var(--color-brand-blue); font-weight: 750; overflow-wrap: anywhere }
+.ranking a bdi { text-decoration: underline; text-underline-offset: 3px }
+.ranking a small { align-self: start; font-size: 12px; font-weight: 500 }
+.ranking a:hover { color: var(--color-brand-red) }
+.report table { margin-top: 9px; width: 100%; text-align: end }
+.report th, .report td { padding-block: 6px; text-align: end }
+.report th { color: var(--muted); font-size: 14px }
+.report th:first-child, .report td:first-child { text-align: start; width: 40%; overflow-wrap: anywhere }
+.report td { border-top: 1px solid var(--edge) }
+@media (max-width: 850px) {
+  .summary > div, .panel:not(.summary) { padding: 16px }
+  .totals div + div { padding-inline-start: 10px }
+  .totals strong { font-size: 24px }
+}
+@media (max-width: 730px) {
+  .intro { display: block }
+  .report h1 { font-size: 24px }
+  .dates { margin-top: 12px }
+  .summary, .pair { grid-template-columns: minmax(0, 1fr) }
+  .totals, .report th, .report td { font-size: 13px }
+  .trend li { font-size: 12px }
+  .contact { border-inline-start: 0; border-top: 1px solid var(--edge) }
+  .contact ul { display: grid; grid-template-columns: 1fr 1fr }
+  .contact li { padding: 3px 10px 3px 0; font-size: 15px; border: 0; gap: 4px }
+  .contact li:first-child { padding-inline: 0 10px; border-inline-end: 1px solid var(--edge) }
+  .contact strong { font-size: 21px }
+  .cart .bars li { grid-template-columns: minmax(0, 1fr) 54px; gap: 4px 7px; margin-block: 10px 16px }
+  .cart .bars li > span:nth-child(2) { grid-row: 2; grid-column: 1/-1 }
+  .cart .bars strong { grid-column: 2; grid-row: 1 }
+  .origin { gap: 6px }
+  .content { grid-row: 1 }
+  .ranking a { min-height: 50px }
+  .report th:first-child, .report td:first-child { width: 33% }
+}
+@media (max-width: 370px) {
+  .totals strong, .contact strong { font-size: 18px }
+  .toggle { gap: 12px }
+  .toggle label { font-size: 16px }
+  .report th, .report td { font-size: 12px }
+}

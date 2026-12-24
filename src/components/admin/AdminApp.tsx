@@ -10,6 +10,7 @@ import {
 import { Toast, type ToastState } from "./ui";
 import BrandTab from "./BrandTab";
 import HomepageTab from "./HomepageTab";
+import AnalyticsTab from "./AnalyticsTab";
 import ProductsTab from "./ProductsTab";
 import CategoriesTab from "./CategoriesTab";
 import CouponsTab from "./CouponsTab";
@@ -21,6 +22,7 @@ import { site } from "@/lib/data";
 type TabId =
   | "brand"
   | "homepage"
+  | "analytics"
   | "products"
   | "categories"
   | "coupons"
@@ -30,6 +32,7 @@ type TabId =
 
 const TABS: { id: TabId; label: string; icon: string }[] = [
   { id: "homepage", label: "עמוד הבית", icon: "🏠" },
+  { id: "analytics", label: "סטטיסטיקה", icon: "📈" },
   { id: "products", label: "מוצרים", icon: "📦" },
   { id: "categories", label: "קטגוריות", icon: "🗂️" },
   { id: "coupons", label: "קופונים", icon: "🎟️" },
@@ -322,6 +325,7 @@ export default function AdminApp() {
       <main className="mx-auto max-w-5xl px-3 py-5 sm:px-4 sm:py-6">
         {tab === "brand" ? <BrandTab onToast={onToast} /> : null}
         {tab === "homepage" ? <HomepageTab onToast={onToast} /> : null}
+        {tab === "analytics" ? <AnalyticsTab /> : null}
         {tab === "products" ? <ProductsTab onToast={onToast} /> : null}
         {tab === "categories" ? <CategoriesTab onToast={onToast} /> : null}
         {tab === "coupons" ? <CouponsTab onToast={onToast} /> : null}
