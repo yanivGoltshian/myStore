@@ -217,6 +217,7 @@ export default function CartPage() {
 
           <a
             href={buildWhatsappOrder()}
+            data-cart-send
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 flex items-center justify-center gap-2 rounded-md bg-brand-red px-6 py-3 text-base font-bold text-white transition-colors hover:bg-brand-red-dark"

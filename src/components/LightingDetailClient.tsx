@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
@@ -77,6 +77,16 @@ export default function LightingDetailClient() {
       alive = false;
     };
   }, [id, cParam]);
+
+  const counted = useRef<number | null>(null);
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_STORE_ANALYTICS !== "1") return;
+    if (status === "missing") counted.current = null;
+    if (status === "ok" && product?.id === id && counted.current !== id) {
+      counted.current = id;
+      window.dispatchEvent(new Event("hankin:lighting-view"));
+    }
+  }, [status, product, id]);
 
   if (status === "loading") {
     return (

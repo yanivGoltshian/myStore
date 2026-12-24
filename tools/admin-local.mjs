@@ -122,6 +122,11 @@ async function handleApi(req, res, url) {
   const seg = url.pathname.replace(/^\/api\//, "").replace(/\/+$/, "").split("/");
   const method = req.method;
   try {
+    if (url.pathname === "/api/analytics" && method === "GET") {
+      // Local admin bypass must never expose a configured provider.
+      res.setHeader("Cache-Control", "no-store");
+      return send(res, 200, { status: "disabled" });
+    }
     // /api/site
     if (seg[0] === "site") {
       if (method === "GET") return send(res, 200, await store.getSite());

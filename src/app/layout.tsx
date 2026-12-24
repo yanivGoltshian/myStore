@@ -10,6 +10,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import InstallPrompt from "@/components/InstallPrompt";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 import { CartProvider } from "@/lib/cart";
+import StoreActivity from "@/components/StoreActivity";
 import { WishlistProvider } from "@/lib/wishlist";
 import { QuickViewProvider } from "@/lib/quickview";
 import QuickViewModal from "@/components/QuickViewModal";
@@ -35,6 +36,15 @@ function darken(hex: string, amt = 0.18): string {
 
 const brandPrimary = site.theme?.primary || "#862421";
 const brandPrimaryDark = darken(brandPrimary);
+
+// The export is also served from preview and admin hosts. Never infer a
+// collection endpoint from the current request or the newsletter defaults.
+const activityOrigin = process.env.NEXT_PUBLIC_ANALYTICS_API_ORIGIN;
+const activityEnabled = process.env.NEXT_PUBLIC_STORE_ANALYTICS === "1" &&
+  process.env.NODE_ENV === "production" && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production") &&
+  [site.deployUrl, activityOrigin].every(value => value && value.length <= 261 &&
+    /^https:\/\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(value) &&
+    !value.endsWith(".localhost") && URL.canParse(value) && new URL(value).origin === value);
 
 // Favicon / app icons. When the admin uploads a custom favicon
 // (site.favicon set) it becomes authoritative for the tab icon, the
@@ -262,6 +272,7 @@ export default function RootLayout({
         <ScrollReveal />
         <StructuredData />
         <CartProvider>
+          {activityEnabled && <StoreActivity />}
           <WishlistProvider>
             <QuickViewProvider>
               <ConditionalChrome

@@ -80,6 +80,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [couponCode, loaded]);
 
   const addItem = useCallback((item: Omit<CartItem, "qty">, qty = 1) => {
+    if (process.env.NEXT_PUBLIC_STORE_ANALYTICS === "1") {
+      window.dispatchEvent(new Event("hankin:cart-add"));
+    }
     setItems((prev) => {
       const idx = prev.findIndex((p) => p.id === item.id);
       if (idx >= 0) {
