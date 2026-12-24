@@ -145,6 +145,9 @@ instance exists, leave both switches off. No vendor script or new database is re
    account settings for authorized read access to the storefront URL-prefix property.
    [Search Console](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
    uses Pacific dates and can lag. Only selected high-impression terms are shown.
+   The admin also links directly to Google's page performance report for the
+   canonical URL-prefix property, even with automatic import or counting off.
+   Opening it requires a Google account with access; the link grants no permissions.
 3. Only on the public production build set `NEXT_PUBLIC_STORE_ANALYTICS=1` and set
    `NEXT_PUBLIC_ANALYTICS_API_ORIGIN` to the **approved admin API** origin, not the
    provider. All origins must be canonical HTTPS DNS origins without path, slash,

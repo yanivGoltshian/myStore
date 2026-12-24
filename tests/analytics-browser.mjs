@@ -44,11 +44,12 @@ async function fixture(t) {
   t.after(() => browser.close());
   const context = await browser.newContext({ offline: true, serviceWorkers: "block", reducedMotion: "reduce" });
   const events = [], errors = [];
-  const state = { report, events };
+  const state = { report, events, searchRequests: 0 };
   context.on("page", p => p.on("pageerror", error => errors.push(error.message)));
   await context.route("**/*", async route => {
     const req = route.request();
     const { origin, pathname, searchParams } = new URL(req.url());
+    if (origin === "https://search.google.com") state.searchRequests++;
     if (pathname === "/api/analytics-count") {
       events.push({ origin, body: req.postData(), ref: req.headers().referer, method: req.method() });
       return route.fulfill({ status: 202, headers: { "Access-Control-Allow-Origin": store } });
@@ -139,13 +140,22 @@ test("loading, disabled, empty, partial, retry and out-of-order responses are di
   await page.getByText(/טוען נתוני פעילות/).waitFor();
   state.report = () => ({ status: "disabled" });
   await choose(page, "30 ימים");
-  await page.getByText(/מדידת הפעילות אינה מופעלת/).waitFor();
+  await page.getByText(/מדידת הפעילות בחנות אינה מופעלת/).waitFor();
   release(report(7));
-  await page.getByText(/נתוני החיפוש אינם מחוברים/).waitFor();
+  const searchLink = page.getByRole("link", { name: /דוח ביצועי העמודים בגוגל.*בכרטיסייה חדשה/ });
+  assert.equal(await searchLink.count(), 1);
+  assert.equal(await searchLink.getAttribute("href"),
+    `https://search.google.com/search-console/performance/search-analytics?resource_id=${encodeURIComponent(`${store}/`)}&breakdown=page`);
+  assert.equal(await searchLink.getAttribute("target"), "_blank");
+  assert.equal(await searchLink.getAttribute("rel"), "noopener noreferrer");
+  await page.getByText(/נתוני החיפוש אינם מיובאים אוטומטית/).waitFor();
+  await page.getByText(/חשבון גוגל מורשה/).waitFor();
+  assert.equal(await page.getByText(/נדרש אימות בעלות/).count(), 0);
   state.report = days => ({ ...report(days), status: "empty", search: { status: "error" } });
   await choose(page, "7 ימים");
   await page.getByText(/לא נרשמה פעילות/).waitFor();
   await page.getByText(/לא ניתן לטעון את נתוני החיפוש/).waitFor();
+  await searchLink.waitFor();
   state.report = days => ({ ...report(days), status: "partial" });
   await choose(page, "90 ימים");
   await page.getByText(/נתונים חלקיים/).waitFor();
@@ -153,9 +163,12 @@ test("loading, disabled, empty, partial, retry and out-of-order responses are di
   state.report = () => null;
   await choose(page, "7 ימים");
   await page.getByRole("alert").waitFor();
+  await searchLink.waitFor();
   state.report = report;
   await page.getByRole("button", { name: "נסו שוב" }).click();
   await entries(page, "105");
+  await searchLink.waitFor();
+  assert.equal(state.searchRequests, 0);
 });
 
 test("storefront export without an approved target makes no measurement calls", { skip: !disabled }, async t => {

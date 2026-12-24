@@ -138,14 +138,15 @@ function Overview({ report }: { report: Traffic & { dates: string[] } }) {
   );
 }
 
-function SearchReport({ search }: { search: Search }) {
+function SearchReport({ search }: { search?: Search }) {
+  const property = encodeURIComponent(`${site.deployUrl.replace(/\/+$/, "")}/`);
   return (
     <section className={styles.panel}>
       <h2>חיפושים בגוגל</h2>
-      {search.status === "disabled" && <p>נתוני החיפוש אינם מחוברים. נדרש אימות בעלות על האתר וחיבור לקריאה בלבד.</p>}
-      {search.status === "empty" && <p>אין מספיק נתוני חיפוש להצגה בתקופה זו.</p>}
-      {search.status === "error" && <p role="alert">לא ניתן לטעון את נתוני החיפוש כעת.</p>}
-      {search.status === "ready" && <>
+      {search?.status === "disabled" && <p>נתוני החיפוש אינם מיובאים אוטומטית למערכת הניהול.</p>}
+      {search?.status === "empty" && <p>אין מספיק נתוני חיפוש להצגה בתקופה זו.</p>}
+      {search?.status === "error" && <p role="alert">לא ניתן לטעון את נתוני החיפוש כעת.</p>}
+      {search?.status === "ready" && <>
         <small>ביטויים מובילים לפי שעון החוף המערבי בארצות הברית. הנתונים עשויים להתעדכן באיחור.</small>
         <table>
           <thead><tr><th>מה חיפשו</th><th>חשיפות</th><th>לחיצות</th><th>שיעור לחיצות</th></tr></thead>
@@ -155,6 +156,18 @@ function SearchReport({ search }: { search: Search }) {
           ))}</tbody>
         </table>
       </>}
+      <div className="mt-2 flex flex-wrap items-center gap-x-3">
+        <a
+          href={`https://search.google.com/search-console/performance/search-analytics?resource_id=${property}&breakdown=page`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center font-bold text-brand-blue underline underline-offset-4"
+        >
+          דוח ביצועי העמודים בגוגל <span aria-hidden="true">↗</span>
+          <span className="sr-only">נפתח בכרטיסייה חדשה</span>
+        </a>
+        <small>לצפייה נדרש חשבון גוגל מורשה.</small>
+      </div>
     </section>
   );
 }
@@ -188,10 +201,8 @@ export default function AnalyticsTab() {
         </fieldset>
       </div>
       {!report && <p className={styles.panel} role="status">טוען נתוני פעילות…</p>}
-      {report && report !== "failed" && report.status === "disabled" && <>
-        <p className={styles.panel} role="status">מדידת הפעילות אינה מופעלת. הנתונים ייאספו רק לאחר חיבור והפעלה, ללא נתוני עבר.</p>
-        <SearchReport search={{ status: "disabled" }} />
-      </>}
+      {report && report !== "failed" && report.status === "disabled" &&
+        <p className={styles.panel} role="status">מדידת הפעילות בחנות אינה מופעלת. הספירה תתחיל רק לאחר חיבור והפעלה.</p>}
       {result?.status === "empty" && <p className={styles.panel} role="status">לא נרשמה פעילות בימים המלאים שנבחרו.</p>}
       {result?.status === "partial" && <p className={styles.panel} role="status">התקבלו נתונים חלקיים בלבד. בחרו תקופה קצרה יותר כדי לראות סיכום מלא.</p>}
       {(report === "failed" || result?.status === "error") && (
@@ -201,7 +212,7 @@ export default function AnalyticsTab() {
         </div>
       )}
       {result?.status === "ready" && <Overview report={result} />}
-      {result && <SearchReport search={result.search} />}
+      {report && <SearchReport search={report === "failed" ? undefined : report.status === "disabled" ? report : report.search} />}
     </div>
   );
 }
